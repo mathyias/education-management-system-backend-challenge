@@ -2,6 +2,48 @@
 
 A comprehensive full-stack web application for managing school operations including students, staff, classes, notices, and leave management. This project serves as a skill assessment platform for **Frontend**, **Backend**, and **Blockchain** developers.
 
+## Backend Challenge Solution
+
+This repository contains the completed solution for **Problem 2: Backend Developer Challenge**.
+
+### Scope
+- Implemented student CRUD controller flow in `backend/src/modules/students/students-controller.js`
+- Wired create, read, update, and status review service logic in `backend/src/modules/students/students-service.js`
+- Added delete persistence logic in `backend/src/modules/students/students-repository.js`
+- Registered `DELETE /api/v1/students/:id` in `backend/src/modules/students/sudents-router.js`
+
+### Implemented Endpoints
+- `GET /api/v1/students`
+- `GET /api/v1/students/:id`
+- `POST /api/v1/students`
+- `PUT /api/v1/students/:id`
+- `POST /api/v1/students/:id/status`
+- `DELETE /api/v1/students/:id`
+
+### Verification
+- Reviewed the existing frontend student payload contract to match the backend request shape
+- Verified the change set is limited to the student module files for Problem 2
+- Runtime API testing could not be executed in this shell session because `node`, `npm`, and `psql` are not available in the execution environment
+
+### Manual Test Steps
+From the `backend/` directory:
+
+```bash
+npm install
+npm run dev:server
+```
+
+Then verify the student endpoints with Postman or curl:
+
+```bash
+GET    /api/v1/students
+GET    /api/v1/students/:id
+POST   /api/v1/students
+PUT    /api/v1/students/:id
+POST   /api/v1/students/:id/status
+DELETE /api/v1/students/:id
+```
+
 ## 🏗️ Project Architecture
 
 ```
