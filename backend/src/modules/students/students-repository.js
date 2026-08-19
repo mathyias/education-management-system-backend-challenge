@@ -111,11 +111,68 @@ const findStudentToUpdate = async (paylaod) => {
     return rows;
 }
 
+const deleteStudentById = async (id) => {
+    const query = `
+        WITH clear_student_reviews AS (
+            UPDATE users
+            SET status_last_reviewer_id = NULL
+            WHERE status_last_reviewer_id = $1
+        ),
+        clear_notice_authors AS (
+            UPDATE notices
+            SET author_id = NULL
+            WHERE author_id = $1
+        ),
+        clear_notice_reviewers AS (
+            UPDATE notices
+            SET reviewer_id = NULL
+            WHERE reviewer_id = $1
+        ),
+        clear_leave_approvers AS (
+            UPDATE user_leaves
+            SET approver_id = NULL
+            WHERE approver_id = $1
+        ),
+        clear_class_teachers AS (
+            UPDATE class_teachers
+            SET teacher_id = NULL
+            WHERE teacher_id = $1
+        ),
+        delete_refresh_tokens AS (
+            DELETE FROM user_refresh_tokens
+            WHERE user_id = $1
+        ),
+        delete_leave_policies AS (
+            DELETE FROM user_leave_policy
+            WHERE user_id = $1
+        ),
+        delete_user_leaves AS (
+            DELETE FROM user_leaves
+            WHERE user_id = $1
+        ),
+        delete_profile AS (
+            DELETE FROM user_profiles
+            WHERE user_id = $1
+        ),
+        delete_user AS (
+            DELETE FROM users
+            WHERE id = $1 AND role_id = 3
+            RETURNING id
+        )
+        SELECT COUNT(*)::INTEGER AS "affectedRows"
+        FROM delete_user
+    `;
+    const queryParams = [id];
+    const { rows } = await processDBRequest({ query, queryParams });
+    return rows[0]?.affectedRows ?? 0;
+}
+
 module.exports = {
     getRoleId,
     findAllStudents,
     addOrUpdateStudent,
     findStudentDetail,
     findStudentToSetStatus,
-    findStudentToUpdate
+    findStudentToUpdate,
+    deleteStudentById
 };
